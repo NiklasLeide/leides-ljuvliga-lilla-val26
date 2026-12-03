@@ -83,8 +83,9 @@
   - [x] `git diff --stat` visar inget under data/; SHELL:NAV-blocket oförändrat; ingen fil över 300 rader
   - [x] Metodavsnitt "Närhet parti mot parti" finns i om-metoden.html
   - [x] Docs uppdaterade (CHANGELOG, PROJECT_STATUS G6, DECISIONS DEC-009)
-  - [x] Webbläsarkontroll vid 360px och 1280px med skärmbilder i PR:en
-  - [ ] Run DoD review (goal closure) via dod-reviewer
+  - [x] Webbläsarkontroll vid 360px och 1280px (Playwright, noll konsolfel)
+  - [ ] Skärmbilder i PR:en — tagna och skickade i sessionen, men inte inbäddade (REST-API:t kan inte bifoga bilder); Niklas drar in dem i PR #50
+  - [ ] Run DoD review (goal closure) via dod-reviewer — dod-reviewer finns inte i molnsessionen; en fristående ersättningsgranskning kördes (PASS WITH FINDINGS, inga blockerare), formell stängning kvar
 
 ---
 
