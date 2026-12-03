@@ -6,7 +6,7 @@
   'use strict';
   var V = w.VAL26, CS = w.CompareState, SH = w.VAL26Shell;
   var NODE = 36;
-  var DATA, areasById = {}, areaId, tabHost, topicHost, headerEl;
+  var DATA, areasById = {}, areaId, tabHost, topicHost, headerEl, narhet;
 
   function el(tag, cls) { var e = d.createElement(tag); if (cls) e.className = cls; return e; }
   function partiesIn(topic) { return V.PARTY_ORDER.filter(function (p) { return topic.positions[p]; }); }
@@ -160,6 +160,7 @@
     renderTabs();
     renderTopics();
     animStats();
+    if (narhet) narhet.setArea(id);
   }
 
   function init() {
@@ -174,6 +175,8 @@
 
     setArea(areaId);
     CS.subscribe(renderTopics);   // selection change → re-render (dim + cards)
+    narhet = w.VAL26Narhet.mount(d.getElementById('pos-narhet'), DATA, { areaId: areaId });
+    CS.subscribe(narhet.applySelection);
 
     var rt;
     w.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(renderTopics, 150); });

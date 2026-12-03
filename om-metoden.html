@@ -94,6 +94,17 @@
       <li><b>Inga svar sparas.</b> Matchningen sker i din webbläsare; delningslänken bär bara kompassen, aldrig dina enskilda svar.</li>
     </ul>
 
+    <h2>Närhet parti mot parti</h2>
+    <p>I linsen Position visas hur nära två partier ligger varandra i sina uttalade positioner. Måttet använder samma skala från 0 till 100 som kompassens Tycker som du, men jämför två partier med varandra och är inte områdesviktat:</p>
+    <div class="method-formula">närhet(A, B) = 100 − Σ&nbsp;|position&nbsp;A − position&nbsp;B| / antal&nbsp;jämförbara&nbsp;frågor</div>
+    <ul>
+      <li>Otydliga eller villkorade positioner räknas inte. En fråga är jämförbar bara om båda partierna har en tydlig position.</li>
+      <li>Färre än tre jämförbara frågor ger inget värde. Rutan lämnas tom i stället för att visa en siffra på för tunt underlag.</li>
+      <li>Talet är inte en andel. 50 betyder inte att partierna är överens i hälften av frågorna, utan att de i snitt ligger 50 skalsteg från varandra.</li>
+      <li>Per område bygger matrisen på fem till sju frågor. Enskilda bedömningar väger då tungt, och helhetsbilden är stadigare än områdesbilden.</li>
+      <li>Måttet bygger på redaktionens skalvärden och säger inget om hur partierna röstar. Det visas i linsen Säger vs gör.</li>
+    </ul>
+
     <h2>Datakällor</h2>
     <ul>
       <li><b>CHES</b> (Chapel Hill Expert Survey) 2019 och 2024 — verifierad forskardata för partiernas GAL-TAN- och vänster–höger-positioner.</li>
