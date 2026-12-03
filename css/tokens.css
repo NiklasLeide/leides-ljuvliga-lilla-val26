@@ -34,6 +34,16 @@
   --plot-border:  #eeebe4;  /* neutral plot border */
   --on-dark-muted:#cfcabf;  /* muted text on dark (ink) surfaces */
 
+  /* Closeness ramp (Position närhetsmatris) — neutral greys only, darker = closer.
+     Text contrast verified >= 4.5:1 on every step (13.6 / 11.6 / 7.6 / 5.9 / 16.4). */
+  --heat-1: #ece9e2;  /* < 40   */
+  --heat-2: #dcd8cf;  /* 40–54  */
+  --heat-3: #b5b0a6;  /* 55–69  */
+  --heat-4: #68645d;  /* 70–84  */
+  --heat-5: #211f1c;  /* 85+    */
+  --heat-text-light: var(--ink);  /* on steps 1–3 */
+  --heat-text-dark:  #ffffff;     /* on steps 4–5 */
+
   /* Party colours — the only saturated colours on the site */
   --party-v:  #AF1D22;
   --party-s:  #ED1B34;

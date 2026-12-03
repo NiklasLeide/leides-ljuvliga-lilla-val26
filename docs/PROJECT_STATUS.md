@@ -1,6 +1,6 @@
 # Project Status — leides-ljuvliga-lilla-val26
 
-> **Last updated:** 2026-07-17
+> **Last updated:** 2026-12-03
 > **Format:** mål-baserat (per `/project:scope`). Öppet/framtida arbete uttrycks som **mål**;
 > avslutade sprintar är bevarade oförändrade under **Arkiv / Historik** längst ned.
 
@@ -17,6 +17,7 @@
 | G2 Publik lansering | Sajten lanseringsklar inför valet sept 2026 (SEO, polish, trovärdighet) | 🔄 In Progress | Flera pass — **bör splittas** | — |
 | G3 Opinionstrender | Aggregerade opinionsmätningar + viktad trend, ev. kopplad till GAL-TAN | ⏸️ Paused | TBD — kräver scoping | — |
 | G4 SOM/CMP-validering | Positions-/GAL-TAN-data korsvaliderad mot SOM + CMP | ⬜ Backlog | TBD — kräver scoping | — |
+| G6 Närhetsmatris (säger) | Närhetsmatris parti mot parti i Positionslinsen, ur positions.json, alla områden + per område | 🔄 In Progress | 1 pass / 1 PR | — |
 
 **Status legend:** ⬜ Todo/Backlog | 🔄 In Progress | ✅ Done | 🚫 Blocked | ⏸️ Paused
 
@@ -65,6 +66,24 @@
 - **Done when (UTKAST — kräver egen scoping):**
   - [ ] SOM/CMP-datauppsättningar identifierade och inlästa
   - [ ] Korsvalidering körd; avvikelser dokumenterade
+  - [ ] Run DoD review (goal closure) via dod-reviewer
+
+### G6 — Närhetsmatris parti mot parti (säger) 🔄
+
+- **Outcome:** Positionslinsen visar en närhetsmatris parti mot parti, räknad ur positions.json, för alla områden och per område, med metodtext och synligt underlag.
+- **Budget:** 1 arbetspass, en PR. Ingen API-kostnad, ingen dataändring.
+- **Depends on:** Inget.
+- **Done when:**
+  - [x] `node scripts/test-narhet.js` exits 0
+  - [x] `--print`-utdata är identisk med referensvärdena (master 486f6e4)
+  - [x] Matrisen renderas under partichipsen och ovanför frågekorten, standardomfång "Alla områden"; omfångsväljaren och områdesflikarna uppdaterar den
+  - [x] Omfång migration visar för-få-läget i varje S-ruta
+  - [x] Ingen horisontell scroll vid 360px, noll konsolfel, befintligt beteende oförändrat (skalor, chips, citatkort, stat-uppräkning)
+  - [x] Alla nya färger kommer från tokens; ingen mättad färg utom partifärger
+  - [x] `git diff --stat` visar inget under data/; SHELL:NAV-blocket oförändrat; ingen fil över 300 rader
+  - [x] Metodavsnitt "Närhet parti mot parti" finns i om-metoden.html
+  - [x] Docs uppdaterade (CHANGELOG, PROJECT_STATUS G6, DECISIONS DEC-009)
+  - [x] Webbläsarkontroll vid 360px och 1280px med skärmbilder i PR:en
   - [ ] Run DoD review (goal closure) via dod-reviewer
 
 ---

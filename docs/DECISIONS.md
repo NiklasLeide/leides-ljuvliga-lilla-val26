@@ -18,6 +18,18 @@ Record of key decisions made during the project. **Newest first.**
 
 ---
 
+### DEC-009: Närhetsmatris parti mot parti (Position) — mått, underlagsgräns och grå fasta steg
+**Date:** 2026-12-03
+**Decision:** Positionslinsen visar en 8×8-matris över hur nära två partier ligger i sina uttalade positioner, räknad i webbläsaren ur `data/positions.json` (`js/narhet.js`). Måttet speglar kompassens Tycker-formel men mellan två partier och utan områdesvikt: `närhet(A, B) = 100 − medel |position A − position B|` över jämförbara frågor. En fråga är jämförbar endast om båda partierna har en post, båda `position` är ändliga tal och ingen av posterna har `unclear: true`. `MIN_N = 3` (namngiven konstant): färre jämförbara frågor ger inget värde, rutan visar en dämpad punkt i stället för en siffra. Värdet hålls oavrundat internt och visas med `Math.round`, utan procenttecken. Skuggningen använder fem fasta gråsteg (`--heat-1`…`--heat-5`: under 40, 40–54, 55–69, 70–84, 85+), identiska i alla omfång så att områden går att jämföra; siffran syns alltid, så tonen bär aldrig ensam betydelse. Rader och kolumner följer alltid `VAL26.PARTY_ORDER` — ingen klustring, ingen omsortering. Två omfång: alla områden och aktiv områdesflik.
+**Reasoning:** Samma linjal som kompassen gör måttet förklarbart med en redan publicerad formel. Uteslutning av otydliga poster följer DEC-005 (otydligt = inte placerbart). Underlagsgränsen hindrar att en enda bedömning blir en siffra — i nuvarande data har S n = 1 mot alla partier i migration (4 av 5 poster otydliga), och ett värde där vore missvisande. Fasta steg i stället för relativa håller tonen ärlig över omfång. Gråskala håller partifärgerna som sajtens enda mättade färger (neutralitetsprincipen).
+**Alternatives considered:**
+- *Procentetikett* — avvisad: läses som andel frågor där partierna är överens, vilket måttet inte är; lägsta värdet i datat är omkring 46, så "46 %" skulle antyda en överensstämmelse som inte finns.
+- *Min–max-relativ skuggning* — avvisad: överdriver små skillnader i konsensusområden som försvar, där alla par ligger nära varandra men skalan ändå skulle sträckas till full kontrast.
+- *Räkna med otydliga positioner* — avvisad: flyttar inget par mer än 2 enheter totalt, men posterna är uttryckligen flaggade som inte placerbara; att räkna dem vore att gissa.
+- *Blanda med voteringsdata* — avvisad: annat mått (handling, inte uttalad position) och planerat som senare, separata mål.
+
+---
+
 ### DEC-007: Evaluator-optimizer-loop med modellrouting för datauppdateringar
 **Date:** 2026-07-03
 **Decision:** Bounded datauppdateringar i voting.json körs som en evaluator-optimizer-loop (`scripts/data-loop.sh`): Sonnet-worker (resumable session) + separat Sonnet-evaluator (färsk session per runda, domare ≠ utförare) via `claude -p`, med noll-token schemavalidering i node (`scripts/validate-voting.js`) före varje evaluatoranrop. Fem guardrails ligger i loopskriptet, inte i hooks eller promptar: (1) binärt exitvillkor = validering OK + evaluatorns första rad PASS, (2) MAX_ITERS=8 hårdkodat, (3) budgettak $10 kontrollerat i node före varje API-anrop, fail-closed exit 4 om `total_cost_usd` saknas/inte kan parsas, (4) branch-sandbox — skriptet vägrar köra utanför `loop-pilot` (exit 3), (5) mänsklig checkpoint — loopen committar/mergar aldrig; resultatet går som PR mot master som Niklas granskar. Fable 5 (huvudtråden) används endast utanför loopkroppen: design, slutgranskning av diffen, syntes. All state (spent, session_id, verdict) persisteras i gitignorerad `loop-state.json` efter varje steg — avbruten körning återupptas, startas inte om.
