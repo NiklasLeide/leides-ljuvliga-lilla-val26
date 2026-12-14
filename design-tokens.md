@@ -45,6 +45,18 @@ else on the page is either a party colour (§4) or a status pastel (§5).
 | `--track`   | `#ddd9d0`  | Slider / scale rails (darker than border)       |
 | _white_     | `#ffffff`  | Text on ink & on party dots                     |
 
+**Closeness ramp** (Position närhetsmatris, `css/tokens.css`). Neutral greys only,
+darker = closer. Fixed bins on the rounded value, identical in every scope.
+Text contrast ≥ 4.5:1 verified on every step.
+
+| Token       | Hex        | Bin     | Text on it                  |
+|-------------|------------|---------|-----------------------------|
+| `--heat-1`  | `#ece9e2`  | < 40    | `--heat-text-light` (ink)   |
+| `--heat-2`  | `#dcd8cf`  | 40–54   | `--heat-text-light` (ink)   |
+| `--heat-3`  | `#b5b0a6`  | 55–69   | `--heat-text-light` (ink)   |
+| `--heat-4`  | `#68645d`  | 70–84   | `--heat-text-dark` (#fff)   |
+| `--heat-5`  | `#211f1c`  | 85+     | `--heat-text-dark` (#fff)   |
+
 Ink appears at reduced opacity for text on the dark header:
 `rgba(255,255,255,0.5)` (subtitle), `0.35` (badge), and dashed/`0.6` borders on dots.
 
